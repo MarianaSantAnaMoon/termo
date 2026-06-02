@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMO - Jogo de Palavras</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>🎮 TERMO</h1>
+        <p class="subtitle">Clone do Wordle em Java</p>
+        <nav class="nav">
+            <a th:href="@{/}" class="nav-link active">Início</a>
+            <a th:href="@{/usuarios}" class="nav-link">Usuários</a>
+            <a th:href="@{/ranking}" class="nav-link">Ranking</a>
+        </nav>
+    </header>
+
+    <!-- Mensagens de Feedback -->
+    <div th:if="${mensagemSucesso}" class="alert alert-success">
+        <span th:text="${mensagemSucesso}"></span>
+    </div>
+    <div th:if="${mensagemErro}" class="alert alert-error">
+        <span th:text="${mensagemErro}"></span>
+    </div>
+
+    <!-- Seção Principal -->
+    <main class="main-content">
+
+        <!-- Informações do Sistema -->
+        <section class="info-section">
+            <h2>📊 Informações do Sistema</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <div class="info-icon">👥</div>
+                    <div class="info-text">
+                        <h3 th:text="${quantidadeUsuarios} + ' Usuários'">0 Usuários</h3>
+                        <p>Cadastrados no sistema</p>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📚</div>
+                    <div class="info-text">
+                        <h3 th:text="${temas.size()} + ' Temas'">4 Temas</h3>
+                        <p>Categorias disponíveis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estruturas de Dados Utilizadas -->
+        <section class="estruturas-section">
+            <h2>🔴 Estruturas de Dados</h2>
+            <div class="estruturas-grid">
+                <div class="estrutura-card">
+                    <h3>ArrayList&lt;Usuario&gt;</h3>
+                    <p>Armazena até 4 usuários com operações CRUD completas</p>
+                    <span class="badge">Complexidade: O(n)</span>
+                </div>
+                <div class="estrutura-card">
+                    <h3>HashMap&lt;String, List&gt;</h3>
+                    <p>Dicionário de palavras organizado por temas</p>
+                    <span class="badge">Complexidade: O(1)</span>
+                </div>
+                <div class="estrutura-card">
+                    <h3>Matriz char[6][5]</h3>
+                    <p>Tabuleiro do jogo com 6 tentativas de 5 letras</p>
+                    <span class="badge">Acesso: O(1)</span>
+                </div>
+                <div class="estrutura-card">
+                    <h3>Algoritmos</h3>
+                    <p>Bubble Sort, Quick Sort, Busca Binária</p>
+                    <span class="badge">POO + Recursão</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seleção de Usuário para Jogar -->
+        <section class="jogar-section">
+            <h2>🎯 Iniciar Jogo</h2>
+
+            <div th:if="${usuarios.isEmpty()}" class="empty-state">
+                <p>⚠️ Nenhum usuário cadastrado!</p>
+                <a th:href="@{/usuarios}" class="btn btn-primary">Cadastrar Primeiro Usuário</a>
+            </div>
+
+            <div th:unless="${usuarios.isEmpty()}" class="usuarios-grid">
+                <div th:each="usuario : ${usuarios}" class="usuario-card">
+                    <div class="usuario-info">
+                        <h3 th:text="${usuario.nome}">Nome do Usuário</h3>
+                        <div class="usuario-stats">
+                            <span>🏆 <span th:text="${usuario.pontuacaoTotal}">0</span> pontos</span>
+                            <span>🎮 <span th:text="${usuario.partidasJogadas}">0</span> partidas</span>
+                            <span>✅ <span th:text="${usuario.vitorias}">0</span> vitórias</span>
+                        </div>
+                    </div>
+                    <a th:href="@{/jogo/novo(usuarioId=${usuario.id})}" class="btn btn-success">
+                        Jogar
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temas Disponíveis -->
+        <section class="temas-section">
+            <h2>📚 Temas Disponíveis</h2>
+            <div class="temas-grid">
+                <div th:each="tema : ${temas}" class="tema-card">
+                    <h3 th:text="${tema.nome}">Nome do Tema</h3>
+                    <p class="tema-dificuldade" th:text="${tema.dificuldade}">FÁCIL</p>
+                    <p class="tema-palavras" th:text="${tema.palavras.size()} + ' palavras'">5 palavras</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🎓 Trabalho de Estrutura de Dados - Sistema de Informação</p>
+        <p>Estruturas: ArrayList | HashMap | Matriz | Algoritmos de Ordenação e Busca</p>
+    </footer>
+</div>
+</body>
+</html>

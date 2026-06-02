@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecionar Tema - TERMO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>🎯 Selecione um Tema</h1>
+        <p class="subtitle" th:text="'Jogador: ' + ${usuario.nome}">Jogador</p>
+        <nav class="nav">
+            <a th:href="@{/}" class="nav-link">Cancelar</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="temas-section">
+            <h2>📚 Escolha o Tema da Partida</h2>
+            <p class="text-center" style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">
+                Cada tema tem palavras de 5 letras relacionadas à categoria
+            </p>
+
+            <div class="temas-grid">
+                <div th:each="tema : ${temas}" class="tema-card" style="cursor: pointer;">
+                    <form th:action="@{/jogo/iniciar}" method="post">
+                        <input type="hidden" name="usuarioId" th:value="${usuario.id}">
+                        <input type="hidden" name="tema" th:value="${tema.nome}">
+
+                        <h3 th:text="${tema.nome}">Tema</h3>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogar - TERMO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>🎮 TERMO - Jogando</h1>
+        <p class="subtitle">Descubra a palavra secreta!</p>
+        <nav class="nav">
+            <a th:href="@{/}" class="nav-link">Início</a>
+            <a th:href="@{/ranking}" class="nav-link">Ranking</a>
+        </nav>
+    </header>
+
+    <!-- Mensagens -->
+    <div th:if="${mensagemSucesso}" class="alert alert-success">
+        <span th:text="${mensagemSucesso}"></span>
+    </div>
+    <div th:if="${mensagemErro}" class="alert alert-error">
+        <span th:text="${mensagemErro}"></span>
+    </div>
+    <div th:if="${mensagemInfo}" class="alert alert-info">
+        <span th:text="${mensagemInfo}"></span>
+    </div>
+    <div th:if="${ultimoFeedback}" class="alert alert-info">
+        <strong>Última tentativa:</strong> <span th:text="${ultimoFeedback}"></span>
+    </div>
+
+    <main class="main-content">
+
+        <!-- Informações da Partida -->
+        <section class="game-info">
+            <div class="game-info-cards">
+                <div class="game-info-card">
+                    <span class="label">Jogador:</span>
+                    <span class="value" th:text="${usuario.nome}">Jogador</span>
+                </div>
+                <div class="game-info-card">
+                    <span class="label">Tema:</span>
+                    <span class="value" th:text="${tema.nome}">Tema</span>
+                </div>
+                <div class="game-info-card">
+                    <span class="label">Dificuldade:</span>
+                    <span class="value" th:text="${tema.dificuldade}">FÁCIL</span>
+                </div>
+                <div class="game-info-card">
+                    <span class="label">Tentativas:</span>
+                    <span class="value" th:text="${partida.tentativasUsadas} + '/6'">0/6</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabuleiro do Jogo (MATRIZ 6x5) -->
+        <section class="tabuleiro-section">
+            <h2>🔴 Matriz char[6][5] - Tabuleiro</h2>
+
+            <div class="tabuleiro">
+                <!-- Linha 0 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[0][col] != ' '} ?
+                                (${feedback[0][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[0][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[0][col] != ' '} ? ${tabuleiro[0][col]} : ''"></span>
+                    </div>
+                </div>
+
+                <!-- Linha 1 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[1][col] != ' '} ?
+                                (${feedback[1][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[1][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[1][col] != ' '} ? ${tabuleiro[1][col]} : ''"></span>
+                    </div>
+                </div>
+
+                <!-- Linha 2 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[2][col] != ' '} ?
+                                (${feedback[2][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[2][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[2][col] != ' '} ? ${tabuleiro[2][col]} : ''"></span>
+                    </div>
+                </div>
+
+                <!-- Linha 3 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[3][col] != ' '} ?
+                                (${feedback[3][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[3][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[3][col] != ' '} ? ${tabuleiro[3][col]} : ''"></span>
+                    </div>
+                </div>
+
+                <!-- Linha 4 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[4][col] != ' '} ?
+                                (${feedback[4][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[4][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[4][col] != ' '} ? ${tabuleiro[4][col]} : ''"></span>
+                    </div>
+                </div>
+
+                <!-- Linha 5 -->
+                <div class="linha-tabuleiro">
+                    <div th:each="col : ${#numbers.sequence(0, 4)}"
+                         class="celula"
+                         th:classappend="${tabuleiro[5][col] != ' '} ?
+                                (${feedback[5][col] == 'V'} ? 'celula-verde' :
+                                 ${feedback[5][col] == 'A'} ? 'celula-amarela' : 'celula-cinza') : ''">
+                        <span th:text="${tabuleiro[5][col] != ' '} ? ${tabuleiro[5][col]} : ''"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legenda -->
+            <div class="legenda">
+                <div class="legenda-item">
+                    <div class="celula celula-verde"><span>A</span></div>
+                    <span>Posição Correta</span>
+                </div>
+                <div class="legenda-item">
+                    <div class="celula celula-amarela"><span>B</span></div>
+                    <span>Letra Existe</span>
+                </div>
+                <div class="legenda-item">
+                    <div class="celula celula-cinza"><span>C</span></div>
+                    <span>Não Existe</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulário de Tentativa -->
+        <section class="input-section" th:if="${!partida.terminada}">
+            <h3>Digite sua tentativa (5 letras):</h3>
+            <form th:action="@{/jogo/tentar/{id}(id=${partida.id})}" method="post" class="form-tentativa">
+                <input type="text"
+                       name="palavra"
+                       id="inputPalavra"
+                       maxlength="5"
+                       minlength="5"
+                       pattern="[a-zA-ZÀ-ÿ]{5}"
+                       placeholder="DIGITE"
+                       required
+                       autocomplete="off"
+                       class="input-palavra"
+                       autofocus>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+                <a th:href="@{/jogo/desistir/{id}(id=${partida.id})}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Deseja realmente desistir?')">
+                    Desistir
+                </a>
+            </form>
+            <p class="hint">💡 Dica: Digite uma palavra de 5 letras do tema <strong th:text="${tema.nome}"></strong></p>
+        </section>
+
+        <!-- Mensagem de Fim de Jogo -->
+        <section class="fim-jogo" th:if="${partida.terminada}">
+            <div th:if="${partida.venceu}" class="resultado resultado-vitoria">
+                <h2>🎉 PARABÉNS!</h2>
+                <p>Você acertou a palavra!</p>
+                <p>Tentativas usadas: <strong th:text="${partida.tentativasUsadas}"></strong>/6</p>
+            </div>
+            <div th:unless="${partida.venceu}" class="resultado resultado-derrota">
+                <h2>😔 Não foi dessa vez!</h2>
+                <p>A palavra era: <strong th:text="${partida.palavraSecreta}"></strong></p>
+            </div>
+            <div class="acoes-fim">
+                <a th:href="@{/jogo/novo(usuarioId=${usuario.id})}" class="btn btn-success">🔄 Jogar Novamente</a>
+                <a th:href="@{/ranking}" class="btn btn-primary">🏆 Ver Ranking</a>
+                <a th:href="@{/}" class="btn btn-secondary">🏠 Início</a>
+            </div>
+        </section>
+
+        <!-- Informação Técnica -->
+        <section class="info-tecnica">
+            <h3>🔴 Estruturas de Dados em Uso:</h3>
+            <ul>
+                <li><strong>Matriz char[6][5]:</strong> Cada célula armazena uma letra da tentativa</li>
+                <li><strong>Matriz char[6][5]:</strong> Feedback paralelo com estados (V/A/C)</li>
+                <li><strong>HashMap:</strong> Palavra secreta sorteada do tema selecionado</li>
+                <li><strong>Algoritmo:</strong> Comparação letra por letra com validação de duplicatas</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🔴 Matriz 6x5 manipulada dinamicamente durante o jogo</p>
+    </footer>
+</div>
+
+<script>
+    // Converte input para maiúsculas automaticamente
+    document.getElementById('inputPalavra')?.addEventListener('input', function(e) {
+        this.value = this.value.toUpperCase();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários - TERMO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>👥 Gerenciar Usuários</h1>
+        <p class="subtitle">CRUD com ArrayList&lt;Usuario&gt;</p>
+        <nav class="nav">
+            <a th:href="@{/}" class="nav-link">Início</a>
+            <a th:href="@{/usuarios}" class="nav-link active">Usuários</a>
+            <a th:href="@{/ranking}" class="nav-link">Ranking</a>
+        </nav>
+    </header>
+
+    <!-- Mensagens -->
+    <div th:if="${mensagemSucesso}" class="alert alert-success">
+        <span th:text="${mensagemSucesso}"></span>
+    </div>
+    <div th:if="${mensagemErro}" class="alert alert-error">
+        <span th:text="${mensagemErro}"></span>
+    </div>
+
+    <main class="main-content">
+
+        <!-- Formulário de Cadastro -->
+        <section class="form-section">
+            <h2>➕ Adicionar Novo Usuário</h2>
+
+            <div th:if="${!podeAdicionar}" class="alert alert-warning">
+                ⚠️ Limite máximo de 4 usuários atingido! Remova um usuário para adicionar outro.
+            </div>
+
+            <form th:action="@{/usuarios/criar}" method="post" class="form" th:if="${podeAdicionar}">
+                <div class="form-group">
+                    <label for="nome">Nome do Usuário:</label>
+                    <input type="text"
+                           id="nome"
+                           name="nome"
+                           placeholder="Digite o nome (Ex: João Silva)"
+                           required
+                           minlength="3"
+                           maxlength="30"
+                           class="form-input">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    ✅ Criar Usuário
+                </button>
+            </form>
+
+            <div class="info-box">
+                <h4>🔴 Estrutura de Dados: ArrayList</h4>
+                <p><strong>CREATE:</strong> Adiciona novo usuário ao final da lista (O(1))</p>
+                <p><strong>Limite:</strong> Máximo 4 usuários conforme requisito</p>
+            </div>
+        </section>
+
+        <!-- Lista de Usuários -->
+        <section class="usuarios-list-section">
+            <h2>📋 Usuários Cadastrados (<span th:text="${usuarios.size()}">0</span>/4)</h2>
+
+            <div th:if="${usuarios.isEmpty()}" class="empty-state">
+                <p>📭 Nenhum usuário cadastrado ainda.</p>
+            </div>
+
+            <div th:unless="${usuarios.isEmpty()}" class="table-container">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Pontuação</th>
+                        <th>Partidas</th>
+                        <th>Vitórias</th>
+                        <th>Taxa de Vitória</th>
+                        <th>Ações</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="usuario : ${usuarios}">
+                        <td th:text="${usuario.id}">1</td>
+                        <td th:text="${usuario.nome}">João</td>
+                        <td>
+                            <span class="badge badge-success" th:text="${usuario.pontuacaoTotal}">0</span>
+                        </td>
+                        <td th:text="${usuario.partidasJogadas}">0</td>
+                        <td th:text="${usuario.vitorias}">0</td>
+                        <td>
+                            <span th:text="${#numbers.formatDecimal(usuario.taxaVitorias, 1, 2)} + '%'">0%</span>
+                        </td>
+                        <td class="actions">
+                            <!-- Botão Editar -->
+                            <button onclick="editarUsuario(this)"
+                                    th:data-id="${usuario.id}"
+                                    th:data-nome="${usuario.nome}"
+                                    class="btn btn-small btn-warning">
+                                ✏️ Editar
+                            </button>
+
+                            <!-- Botão Deletar -->
+                            <form th:action="@{/usuarios/deletar/{id}(id=${usuario.id})}"
+                                  method="post"
+                                  style="display: inline;"
+                                  onsubmit="return confirm('⚠️ Tem certeza que deseja remover este usuário?')">
+                                <button type="submit" class="btn btn-small btn-danger">
+                                    🗑️ Remover
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <h4>🔴 Operações no ArrayList:</h4>
+                <p><strong>READ:</strong> Listagem percorre toda a lista (O(n))</p>
+                <p><strong>UPDATE:</strong> Busca por ID e atualiza (O(n))</p>
+                <p><strong>DELETE:</strong> Remove elemento e reorganiza (O(n))</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🔴 Demonstrando CRUD completo com ArrayList&lt;Usuario&gt;</p>
+    </footer>
+</div>
+
+<!-- Modal de Edição (Inline) -->
+<div id="modalEditar" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="modal-close" onclick="fecharModal()">&times;</span>
+        <h2>✏️ Editar Usuário</h2>
+        <form id="formEditar" method="post" class="form">
+            <input type="hidden" id="editarId" name="id">
+            <div class="form-group">
+                <label for="editarNome">Novo Nome:</label>
+                <input type="text"
+                       id="editarNome"
+                       name="nome"
+                       required
+                       minlength="3"
+                       maxlength="30"
+                       class="form-input">
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Salvar</button>
+            <button type="button" class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function editarUsuario(btn) {
+        const id = btn.getAttribute('data-id');
+        const nome = btn.getAttribute('data-nome');
+
+        document.getElementById('editarId').value = id;
+        document.getElementById('editarNome').value = nome;
+        document.getElementById('formEditar').action = '/usuarios/atualizar/' + id;
+        document.getElementById('modalEditar').style.display = 'flex';
+    }
+
+    function fecharModal() {
+        document.getElementById('modalEditar').style.display = 'none';
+    }
+
+    // Fecha modal ao clicar fora
+    window.onclick = function(event) {
+        const modal = document.getElementById('modalEditar');
+        if (event.target == modal) {
+            fecharModal();
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking - TERMO</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1>🏆 Ranking de Jogadores</h1>
+        <p class="subtitle">Ordenação com Bubble Sort e Quick Sort</p>
+        <nav class="nav">
+            <a th:href="@{/}" class="nav-link">Início</a>
+            <a th:href="@{/usuarios}" class="nav-link">Usuários</a>
+            <a th:href="@{/ranking}" class="nav-link active">Ranking</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Estatísticas Gerais -->
+        <section class="stats-section">
+            <h2>📊 Estatísticas Gerais</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" th:text="${estatisticas.totalJogadores}">0</div>
+                    <div class="stat-label">Jogadores</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-value" th:text="${estatisticas.totalPartidas}">0</div>
+                    <div class="stat-label">Partidas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" th:text="${estatisticas.totalVitorias}">0</div>
+                    <div class="stat-label">Vitórias</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" th:text="${#numbers.formatDecimal(estatisticas.taxaVitoriaGeral, 1, 1)} + '%'">0%</div>
+                    <div class="stat-label">Taxa de Vitória</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ranking por Pontuação -->
+        <section class="ranking-section">
+            <h2>🔴 Ranking por Pontuação (Bubble Sort)</h2>
+            <p class="algoritmo-info">
+                <strong>Algoritmo:</strong> Bubble Sort Otimizado |
+                <strong>Complexidade:</strong> O(n²) pior caso, O(n) melhor caso
+            </p>
+
+            <div th:if="${rankingPontos.isEmpty()}" class="empty-state">
+                <p>📭 Nenhum jogador no ranking ainda.</p>
+            </div>
+
+            <div th:unless="${rankingPontos.isEmpty()}" class="ranking-list">
+                <div th:each="usuario, iterStat : ${rankingPontos}"
+                     class="ranking-item"
+                     th:classappend="${iterStat.index < 3} ? 'top-' + (${iterStat.index + 1}) : ''">
+                    <div class="ranking-posicao">
+                        <span th:if="${iterStat.index == 0}">🥇</span>
+                        <span th:if="${iterStat.index == 1}">🥈</span>
+                        <span th:if="${iterStat.index == 2}">🥉</span>
+                        <span th:if="${iterStat
